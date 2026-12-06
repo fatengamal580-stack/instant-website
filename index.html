@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>INSTANT — Technical Training Partnerships</title>
+<meta name="description" content="INSTANT is a specialized technology and programming training center in Cairo since 2018. Build a tailored training plan for your institution or company and book a consultation.">
+<meta name="theme-color" content="#103180">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:title" content="INSTANT — Technical Training Partnerships">
+<meta property="og:description" content="Hands-on tech training for universities, academies and companies. Build a tailored plan and book a consultation.">
+<meta property="og:image" content="og-image.png"><!-- TODO after deploy: make absolute, e.g. https://YOUR-SITE.vercel.app/og-image.png -->
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<canvas id="bg" aria-hidden="true"></canvas>
+
+<header class="nav">
+  <a class="logo" href="#top" aria-label="INSTANT"><span class="logo-img"></span></a>
+  <nav>
+    <a href="#about" data-i18n="nav_about"></a>
+    <a href="#programs" data-i18n="nav_programs"></a>
+    <a href="#finder" data-i18n="nav_finder"></a>
+    <a href="#model" data-i18n="nav_model"></a>
+    <a href="#trust" data-i18n="nav_trust"></a>
+    <a href="#faq" data-i18n="nav_faq"></a>
+  </nav>
+  <div class="nav-actions">
+    <button id="presentBtn" class="ghost" data-i18n="present"></button>
+    <button id="lang" class="ghost" aria-label="Switch language">العربية</button>
+    <a class="btn small" href="#book" data-i18n="cta_book"></a>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <p class="eyebrow reveal" data-i18n="hero_eyebrow"></p>
+    <h1 class="reveal" data-i18n="hero_title"></h1>
+    <p class="lead reveal" data-i18n="hero_lead"></p>
+    <div class="hero-cta reveal">
+      <a class="btn" href="#finder" data-i18n="hero_cta1"></a>
+      <a class="btn outline" href="#book" data-i18n="cta_book"></a>
+    </div>
+    <div class="stats reveal">
+      <div><b data-count="35" data-suffix="K+">0</b><span data-i18n="stat1"></span></div>
+      <div><b data-count="180" data-suffix="+">0</b><span data-i18n="stat2"></span></div>
+      <div><b data-count="20" data-suffix="+">0</b><span data-i18n="stat3"></span></div>
+      <div><b data-count="4">0</b><span data-i18n="stat4"></span></div>
+    </div>
+  </section>
+
+  <section id="about" class="section">
+    <h2 class="reveal" data-i18n="ab_title"></h2>
+    <p class="sub" data-i18n="ab_lead"></p>
+    <div class="grid cards" id="whyCards"></div>
+    <h3 class="subhead" data-i18n="au_title"></h3>
+    <div class="grid cards" id="audCards"></div>
+  </section>
+
+  <section id="programs" class="section">
+    <h2 class="reveal" data-i18n="pg_title"></h2>
+    <p class="sub" data-i18n="pg_sub"></p>
+    <div class="chips tabs" id="tabs"></div>
+    <div class="grid cards" id="programCards"></div>
+    <p class="fine" data-i18n="pg_note"></p>
+  </section>
+
+  <section id="embedded" class="section">
+    <h2 class="reveal" data-i18n="em_title"></h2>
+    <p class="sub" data-i18n="em_sub"></p>
+    <div class="grid cards" id="embCards"></div>
+    <p class="fine" data-i18n="em_note"></p>
+  </section>
+
+  <section id="finder" class="section finder">
+    <h2 class="reveal" data-i18n="fd_title"></h2>
+    <p class="sub reveal" data-i18n="fd_sub"></p>
+    <div class="step">
+      <h3 data-i18n="fd_q1"></h3>
+      <div class="chips" id="goalChips"></div>
+    </div>
+    <div class="step">
+      <h3 data-i18n="fd_q2"></h3>
+      <div class="chips" id="paceChips"></div>
+    </div>
+    <div class="result" id="result" hidden aria-live="polite"></div>
+  </section>
+
+  <section id="model" class="section">
+    <h2 class="reveal" data-i18n="md_title"></h2>
+    <p class="sub" data-i18n="md_sub"></p>
+    <div class="grid cards" id="cycleCards"></div>
+    <div class="grid cols2">
+      <div class="card"><h3 data-i18n="md_method"></h3><ul class="plain" id="methodList"></ul></div>
+      <div class="card"><h3 data-i18n="md_deliv"></h3><ul class="plain" id="delivList"></ul></div>
+      <div class="card"><h3 data-i18n="md_instant"></h3><ul class="plain" id="instList"></ul></div>
+      <div class="card"><h3 data-i18n="md_partner"></h3><ul class="plain" id="partList"></ul></div>
+    </div>
+    <p class="fine" data-i18n="md_note"></p>
+  </section>
+
+  <section id="process" class="section">
+    <h2 class="reveal" data-i18n="pr_title"></h2>
+    <ol class="timeline" id="timeline"></ol>
+  </section>
+
+  <section id="trust" class="section">
+    <h2 class="reveal" data-i18n="tr_title"></h2>
+    <p class="sub" data-i18n="tr_sub"></p>
+    <div class="grid cards" id="trustCards"></div>
+  </section>
+
+  <section id="faq" class="section">
+    <h2 class="reveal" data-i18n="fq_title"></h2>
+    <div id="faqList" class="faq"></div>
+  </section>
+
+  <section id="book" class="section book">
+    <h2 class="reveal" data-i18n="bk_title"></h2>
+    <p class="sub" data-i18n="bk_sub"></p>
+    <form id="bookForm" novalidate>
+      <label><span data-i18n="f_name"></span><input name="name" required autocomplete="name"></label>
+      <label><span data-i18n="f_company"></span><input name="company" required autocomplete="organization"></label>
+      <label><span data-i18n="f_email"></span><input name="email" type="email" required autocomplete="email"></label>
+      <label><span data-i18n="f_topic"></span><input name="topic" id="topic"></label>
+      <label class="full"><span data-i18n="f_time"></span>
+        <select name="time">
+          <option value="morning" data-i18n="t_morning"></option>
+          <option value="afternoon" data-i18n="t_afternoon"></option>
+          <option value="any" data-i18n="t_any"></option>
+        </select>
+      </label>
+      <button class="btn full" type="submit" data-i18n="f_submit"></button>
+      <p class="note full" id="formNote" role="status"></p>
+    </form>
+    <p class="contact"><a href="mailto:info@instanteg.com">info@instanteg.com</a> · <a href="https://instanteg.com" rel="noopener">instanteg.com</a></p>
+  </section>
+</main>
+
+<div id="presentBar" hidden><span id="slideNo"></span><button id="presentExit" class="ghost">✕ Esc</button></div>
+
+<footer>
+  <span>© <span id="yr"></span> INSTANT · <a href="https://instanteg.com" rel="noopener">instanteg.com</a> · <a href="mailto:info@instanteg.com">info@instanteg.com</a></span>
+  <span data-i18n="foot"></span>
+</footer>
+
+<script src="app.js"></script>
+</body>
+</html>
