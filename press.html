@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Press kit — INSTANT</title>
+<meta name="description" content="INSTANT press kit: boilerplate text in English and Arabic, key facts, story angles, logo and media contact.">
+<meta name="theme-color" content="#103180">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:title" content="INSTANT press kit">
+<meta property="og:description" content="Boilerplate, key facts, brand assets and media contact.">
+<meta property="og:image" content="https://instant-website-wheat.vercel.app/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/styles.css">
+</head>
+<body data-page="press">
+<canvas id="bg" aria-hidden="true"></canvas>
+<a class="skip" href="#main" data-i18n="skip">Skip to content</a>
+<header id="nav" class="nav"></header>
+
+<main id="main">
+  <section class="hero container" style="min-height:auto">
+    <p class="eyebrow reveal" data-i18n="pz_eyebrow">PRESS & MEDIA</p>
+    <h1 class="reveal" data-i18n="pz_title">Press kit</h1>
+    <p class="lead reveal" data-i18n="pz_lead"></p>
+  </section>
+
+  <section class="section">
+    <h2 data-i18n="pz_boiler_title"></h2>
+    <div class="chips" id="lenChips"></div>
+    <div id="boiler"></div>
+  </section>
+
+  <section class="section">
+    <h2 data-i18n="pz_facts_title"></h2>
+    <div class="facts" id="facts"></div>
+  </section>
+
+  <section class="section">
+    <h2 data-i18n="pz_angles_title"></h2>
+    <ul class="plain" id="angles"></ul>
+  </section>
+
+  <section class="section">
+    <h2 data-i18n="pz_assets_title"></h2>
+    <p class="sub" data-i18n="pz_assets_text"></p>
+    <div id="assets"></div>
+  </section>
+
+  <section id="contact" class="section">
+    <div class="cta-band">
+      <h2 data-i18n="pz_contact_title"></h2>
+      <p class="lead" data-i18n="pz_contact_text"></p>
+      <div class="hero-cta" id="mediaMail"></div>
+    </div>
+  </section>
+</main>
+
+<footer id="foot" class="foot"></footer>
+<script type="module" src="/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Students & events — INSTANT</title>
+<meta name="description" content="Joined an INSTANT event or a student activity? Register once, get course details on WhatsApp and claim your discount.">
+<meta name="theme-color" content="#103180">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:title" content="INSTANT for students & events">
+<meta property="og:description" content="Register once and claim your discount on tech courses.">
+<meta property="og:image" content="https://instant-website-wheat.vercel.app/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/styles.css">
+</head>
+<body data-page="students">
+<canvas id="bg" aria-hidden="true"></canvas>
+<a class="skip" href="#main" data-i18n="skip">Skip to content</a>
+<header id="nav" class="nav"></header>
+
+<main id="main">
+  <section class="hero container">
+    <p class="eyebrow reveal" data-i18n="st_eyebrow">STUDENTS & EVENTS</p>
+    <h1 class="reveal" data-i18n="st_title">Met us at an event? <em>Register and claim your discount.</em></h1>
+    <p class="lead reveal" data-i18n="st_lead">Fill the form once. We'll contact you on WhatsApp with course details and the offers available to you.</p>
+    <div class="hero-cta reveal">
+      <a class="btn reg-link" href="https://instant-event-registration.vercel.app/" target="_blank" rel="noopener" data-i18n="cta_reg">Register now</a>
+    </div>
+  </section>
+
+  <section class="section">
+    <h2 class="reveal" data-i18n="st_who_title"></h2>
+    <div class="grid cards" id="who"></div>
+  </section>
+
+  <section class="section">
+    <h2 class="reveal" data-i18n="st_steps_title"></h2>
+    <div class="grid cards" id="stSteps"></div>
+  </section>
+
+  <section class="section">
+    <h2 class="reveal" data-i18n="st_courses_title"></h2>
+    <p class="sub" data-i18n="st_courses_sub"></p>
+    <div class="chips" id="courses"></div>
+    <div class="hero-cta" style="margin-top:32px"><a class="btn reg-link" href="https://instant-event-registration.vercel.app/" target="_blank" rel="noopener" data-i18n="cta_reg">Register now</a></div>
+  </section>
+
+  <section class="section">
+    <div class="cta-band">
+      <h2 data-i18n="ac_title"></h2>
+      <p class="lead" data-i18n="ac_text"></p>
+      <div class="hero-cta"><a class="btn" href="/universities#book" data-i18n="ac_cta"></a></div>
+    </div>
+  </section>
+</main>
+
+<footer id="foot" class="foot"></footer>
+<script type="module" src="/app.js"></script>
+</body>
+</html>

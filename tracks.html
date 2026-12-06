@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Programs — INSTANT</title>
+<meta name="description" content="19 standalone INSTANT training modules. Each one has its own outline and request, and can be used on its own in any agreement.">
+<meta name="theme-color" content="#103180">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:title" content="INSTANT programs — 19 standalone modules">
+<meta property="og:description" content="Pick one module or combine a few. Each stands on its own.">
+<meta property="og:image" content="https://instant-website-wheat.vercel.app/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/styles.css">
+</head>
+<body data-page="tracks">
+<canvas id="bg" aria-hidden="true"></canvas>
+<a class="skip" href="#main" data-i18n="skip">Skip to content</a>
+<header id="nav" class="nav"></header>
+
+<main id="main">
+  <section id="tkHero" class="hero container" style="min-height:auto">
+    <p class="eyebrow reveal" data-i18n="tk_eyebrow">PROGRAMS</p>
+    <h1 class="reveal" data-i18n="tk_title"></h1>
+    <p class="lead reveal" data-i18n="tk_lead"></p>
+  </section>
+
+  <section id="catalog" class="section">
+    <div class="chips" id="tkLevel"></div>
+    <label class="search"><input id="tkQ" type="search" autocomplete="off"></label>
+    <div class="grid cards" id="tkGrid"></div>
+  </section>
+
+  <section id="detail" class="section" hidden></section>
+
+  <section id="request" class="section">
+    <h2 data-i18n="tk_form_title"></h2>
+    <p class="sub" data-i18n="tk_form_sub"></p>
+    <form id="tkForm" class="form" novalidate>
+      <label><span data-i18n="f_name"></span><input name="name" required autocomplete="name"></label>
+      <label><span data-i18n="tk_org"></span><input name="company" required autocomplete="organization"></label>
+      <label><span data-i18n="f_email"></span><input name="email" type="email" required autocomplete="email"></label>
+      <label><span data-i18n="f_phone"></span><input name="phone" type="tel" autocomplete="tel"></label>
+      <label class="full"><span data-i18n="tk_who"></span><select name="who" id="tkWho"></select></label>
+      <div class="full"><span class="lbl" data-i18n="tk_selected"></span><p id="tkSel" class="fine"></p></div>
+      <label class="full"><span data-i18n="tk_notes"></span><textarea name="notes" rows="3"></textarea></label>
+      <label class="check full"><input type="checkbox" name="consent" required><span data-i18n="consent"></span></label>
+      <input type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px">
+      <button class="btn full" type="submit" data-i18n="f_submit"></button>
+      <p class="note full" role="status" aria-live="polite"></p>
+    </form>
+  </section>
+</main>
+
+<div id="pickbar" class="pickbar" hidden></div>
+<footer id="foot" class="foot"></footer>
+<script type="module" src="/app.js"></script>
+</body>
+</html>

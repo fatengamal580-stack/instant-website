@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Corporate training — INSTANT</title>
+<meta name="description" content="Role-based technology training for your teams, on-site or live online, with attendance tracking and a completion report. Tell us about your team and get a proposed plan.">
+<meta name="theme-color" content="#103180">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:title" content="INSTANT corporate training">
+<meta property="og:description" content="Upskill your team without slowing it down. Role-based tech training with visible progress.">
+<meta property="og:image" content="https://instant-website-wheat.vercel.app/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/styles.css">
+</head>
+<body data-page="companies">
+<canvas id="bg" aria-hidden="true"></canvas>
+<a class="skip" href="#main" data-i18n="skip">Skip to content</a>
+<header id="nav" class="nav"></header>
+
+<main id="main">
+  <section class="hero container">
+    <p class="eyebrow reveal" data-i18n="co_eyebrow">FOR COMPANIES</p>
+    <h1 class="reveal" data-i18n="co_title">Upskill your team <em>without slowing it down.</em></h1>
+    <p class="lead reveal" data-i18n="co_lead">Role-based technology training, delivered on-site or live online, with a clear plan and tracked attendance.</p>
+    <div class="hero-cta reveal">
+      <a class="btn" href="#brief" data-i18n="cta_brief"></a>
+      <a class="btn outline" href="#team" data-i18n="tm_title"></a>
+    </div>
+  </section>
+
+  <section id="benefits-sec" class="section">
+    <h2 class="reveal" data-i18n="cb_title"></h2>
+    <p class="sub" data-i18n="cb_sub"></p>
+    <div class="grid cards" id="benefits"></div>
+  </section>
+
+  <section id="team" class="section finder">
+    <h2 class="reveal" data-i18n="tm_title"></h2>
+    <p class="sub" data-i18n="tm_sub"></p>
+    <div class="step"><h3 data-i18n="tm_q1"></h3><div class="chips" id="teamChips"></div></div>
+    <div class="step"><h3 data-i18n="tm_q2"></h3><div class="chips" id="sizeChips"></div></div>
+    <div class="result" id="result" hidden aria-live="polite"></div>
+  </section>
+
+  <section id="how" class="section">
+    <h2 class="reveal" data-i18n="cp_title"></h2>
+    <ol class="timeline" id="csteps"></ol>
+  </section>
+
+  <section id="trust" class="section">
+    <h2 class="reveal" data-i18n="tr_title"></h2>
+    <p class="sub" data-i18n="tr_sub"></p>
+    <div class="grid cards" id="trustCards"></div>
+  </section>
+
+  <section id="brief" class="section">
+    <h2 class="reveal" data-i18n="br_title"></h2>
+    <p class="sub" data-i18n="br_sub"></p>
+    <form id="briefForm" class="form" novalidate>
+      <label><span data-i18n="f_name"></span><input name="name" required autocomplete="name"></label>
+      <label><span data-i18n="bf_role"></span><input name="role" autocomplete="organization-title"></label>
+      <label><span data-i18n="f_company"></span><input name="company" required autocomplete="organization"></label>
+      <label><span data-i18n="f_email"></span><input name="email" type="email" required autocomplete="email"></label>
+      <label><span data-i18n="f_phone"></span><input name="phone" type="tel" autocomplete="tel"></label>
+      <label><span data-i18n="bf_size"></span><select name="size" id="bsize"></select></label>
+      <fieldset class="full"><legend><span data-i18n="bf_topics"></span> <small data-i18n="bf_topics_hint"></small></legend><div class="chips" id="topics"></div></fieldset>
+      <label><span data-i18n="bf_deliv"></span><select name="delivery" id="bdeliv"></select></label>
+      <label><span data-i18n="bf_when"></span><select name="when" id="bwhen"></select></label>
+      <label class="full"><span data-i18n="bf_notes"></span><textarea name="notes" rows="3"></textarea></label>
+      <label class="check full"><input type="checkbox" name="consent" required><span data-i18n="consent"></span></label>
+      <input type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px">
+      <button class="btn full" type="submit" data-i18n="f_submit"></button>
+      <p class="note full" role="status" aria-live="polite"></p>
+    </form>
+  </section>
+
+  <section id="faq" class="section">
+    <h2 class="reveal" data-i18n="fq_title"></h2>
+    <div id="faqList"></div>
+  </section>
+</main>
+
+<footer id="foot" class="foot"></footer>
+<script type="module" src="/app.js"></script>
+</body>
+</html>
