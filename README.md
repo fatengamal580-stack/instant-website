@@ -8,3 +8,4 @@ Static site (HTML/CSS/JS, no build step). English + Arabic (RTL). Content comes 
 ## Deploy
 1. Create a GitHub repo and upload these files (GitHub web: Add file > Upload files).
 2. vercel.com > Add New > Project > import the repo > Deploy (framework: Other, no build command).
+Deployed on Vercel.
