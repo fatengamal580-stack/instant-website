@@ -216,7 +216,7 @@ const press = {
     fill("#angles", t("pz_angles").map((a) => `<li>${a}</li>`).join(""));
     fill("#assets", `<div class="asset"><span class="logo-img lg"></span><a class="btn small" href="/logo.jpg" download="instant-logo.jpg">${t("pz_dl")}</a></div>
       <div class="asset"><span class="swatch"></span><div><b>${t("pz_color")}</b><p>#103180</p></div><button type="button" class="btn small outline" data-copy="#103180">${t("pz_copy")}</button></div>`);
-    fill("#mediaMail", `<a class="btn" href="mailto:${c.CONFIG.email}?subject=Media%20enquiry">${c.CONFIG.email}</a>`);
+    fill("#mediaMail", `<a class="btn" href="mailto:${c.CONFIG.pressEmail}?subject=Media%20enquiry">${c.CONFIG.pressEmail}</a>`);
   },
 };
 
