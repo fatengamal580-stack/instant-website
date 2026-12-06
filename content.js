@@ -1,6 +1,7 @@
 /* All copy and data live here (EN / AR). Facts come from the INSTANT training proposal; edit freely. */
 export const CONFIG = {
   email: "info@instanteg.com",
+  pressEmail: "Faten.Gamal@instanteg.com",
   regUrl: "https://instant-event-registration.vercel.app/",
   website: "https://instanteg.com",
   site: "https://instant-website-wheat.vercel.app",
