@@ -75,7 +75,7 @@ const T = {
     bk_title:"Book a free consultation", bk_sub:"Tell us about your institution. We'll come back with a proposed plan. No pricing is shared before programs, cohorts and format are confirmed.",
     f_name:"Your name", f_company:"Institution / company", f_email:"Work email", f_topic:"What do you want to discuss?", f_time:"Preferred time",
     t_morning:"Morning", t_afternoon:"Afternoon", t_any:"Anytime", f_submit:"Request consultation",
-    f_err:"Please fill in all fields with a valid email.", f_ok:"Opening your email app to send the request…",
+    f_err:"Please fill in all fields with a valid email.", f_ok:"Couldn't send directly. Opening your email app instead…", f_sending:"Sending…", f_done:"Thank you! We received your request and will get back to you soon.",
     foot:"Let's build practical learning pathways."
   },
   ar: {
@@ -125,7 +125,7 @@ const T = {
     bk_title:"احجز استشارة مجانية", bk_sub:"احكي لنا عن مؤسستك وهنرجع لك بخطة مقترحة. الأسعار لا تُعرض قبل تأكيد البرامج والدفعات وطريقة التنفيذ.",
     f_name:"اسمك", f_company:"المؤسسة / الشركة", f_email:"إيميل العمل", f_topic:"عايز تناقش إيه؟", f_time:"الوقت المفضل",
     t_morning:"صباحاً", t_afternoon:"بعد الظهر", t_any:"أي وقت", f_submit:"اطلب الاستشارة",
-    f_err:"من فضلك املأ كل الخانات بإيميل صحيح.", f_ok:"بنفتح تطبيق الإيميل لإرسال الطلب…",
+    f_err:"من فضلك املأ كل الخانات بإيميل صحيح.", f_ok:"ماقدرناش نرسل مباشرة. بنفتح تطبيق الإيميل بدل كده…", f_sending:"جاري الإرسال…", f_done:"شكراً! وصلنا طلبك وهنرد عليك قريباً.",
     foot:"خلّينا نبني مسارات تعلم عملية."
   }
 };
@@ -201,7 +201,7 @@ document.addEventListener("click", e => {
 $("#lang").onclick = () => { lang = lang === "en" ? "ar" : "en"; render(); observeReveal(); };
 
 /* ---------- booking form ---------- */
-$("#bookForm").addEventListener("submit", e => {
+$("#bookForm").addEventListener("submit", async e => {
   e.preventDefault();
   const f = e.target, d = Object.fromEntries(new FormData(f));
   let ok = true;
@@ -211,9 +211,20 @@ $("#bookForm").addEventListener("submit", e => {
   });
   const note = $("#formNote");
   if(!ok){ note.textContent = T[lang].f_err; return; }
-  note.textContent = T[lang].f_ok;
-  const body = `Name: ${d.name}\nInstitution: ${d.company}\nEmail: ${d.email}\nTopic: ${d.topic}\nPreferred time: ${d.time}`;
-  location.href = `mailto:${CONFIG.email}?subject=${encodeURIComponent("Consultation request — " + d.company)}&body=${encodeURIComponent(body)}`;
+  if(d._honey) return;
+  const btn = f.querySelector("button[type=submit]"); btn.disabled = true; note.textContent = T[lang].f_sending;
+  try{
+    const r = await fetch(`https://formsubmit.co/ajax/${CONFIG.email}`, {method:"POST", headers:{"Content-Type":"application/json", Accept:"application/json"},
+      body: JSON.stringify({name:d.name, company:d.company, email:d.email, topic:d.topic, preferred_time:d.time, _subject:"Consultation request — " + d.company, _template:"table", _captcha:"false"})});
+    const j = await r.json();
+    if(!r.ok || String(j.success) !== "true") throw new Error(j.message || r.status);
+    note.textContent = T[lang].f_done; f.reset();
+  }catch(err){
+    // fallback: open a mail draft so the request is never lost
+    note.textContent = T[lang].f_ok;
+    const body = `Name: ${d.name}\nInstitution: ${d.company}\nEmail: ${d.email}\nTopic: ${d.topic}\nPreferred time: ${d.time}`;
+    location.href = `mailto:${CONFIG.email}?subject=${encodeURIComponent("Consultation request — " + d.company)}&body=${encodeURIComponent(body)}`;
+  }finally{ btn.disabled = false; }
 });
 
 /* ---------- motion ---------- */
