@@ -1,43 +1,41 @@
-/* Standalone training modules. Each of the 19 tracks from the proposal PDF is self-contained:
+/* Standalone training modules. Each of the 18 tracks from the proposal PDF is self-contained:
    it carries its own outline, fit and request flow, so it can be dropped into any agreement on its own.
    Outline items are the planning areas named in the PDF; final syllabi are issued per agreement. */
 import { P, T } from "./content.js";
 
 const slugOf = (p) => p.en[0].toLowerCase().replace(/&/g, "and").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
 
-/* areas: [[en...],[ar...]]  (embedded has four full modules: [title, text]) */
+/* areas: [[en...],[ar...]]  (each entry: [en areas, ar areas]) */
 const A = {
-  1: [[["Microcontroller fundamentals", "Architecture, digital I/O and the development toolchain."], ["Embedded programming", "Programming concepts for resource-limited hardware."], ["Interfacing", "Connecting sensors, actuators and displays."], ["Guided prototype", "A hands-on project that brings the parts together."]],
-      [["أساسيات المتحكمات الدقيقة", "المعمارية والمداخل والمخارج الرقمية وبيئة التطوير."], ["البرمجة المدمجة", "مفاهيم البرمجة للعتاد محدود الموارد."], ["التوصيل", "ربط الحساسات والمحركات والشاشات."], ["مشروع تجريبي موجّه", "مشروع عملي يجمع الأجزاء مع بعض."]]],
-  2: [["Python", "Data preparation", "Exploratory analysis", "Machine-learning fundamentals", "Mini-project"], ["بايثون", "تجهيز البيانات", "التحليل الاستكشافي", "أساسيات تعلم الآلة", "مشروع صغير"]],
-  3: [["Networking foundations", "Configuration practice", "Troubleshooting"], ["أساسيات الشبكات", "ممارسة الإعداد", "حل المشكلات"]],
-  4: [["Security monitoring", "Alert analysis", "Introductory incident-response scenarios"], ["مراقبة الأمن", "تحليل التنبيهات", "سيناريوهات مقدمة للاستجابة للحوادث"]],
-  5: [["Front-end", "Back-end", "Database integration", "A guided web application"], ["الواجهات", "الخلفية", "ربط قواعد البيانات", "تطبيق ويب موجّه"]],
-  6: [["Data cleaning", "Analysis", "Visualization", "Communicating insights", "Case study"], ["تنظيف البيانات", "التحليل", "التصوير", "عرض الرؤى", "دراسة حالة"]],
-  7: [["Advanced AI concepts", "Applied problem-solving, matched to student level"], ["مفاهيم الذكاء الاصطناعي المتقدمة", "حل مشكلات تطبيقي حسب مستوى الطلاب"]],
-  8: [["Ethical testing", "Vulnerability-assessment methodology", "Controlled labs"], ["الاختبار الأخلاقي", "منهجية تقييم الثغرات", "معامل مضبوطة"]],
-  9: [["Data workflows", "Database concepts", "A practical data-pipeline exercise"], ["مسارات البيانات", "مفاهيم قواعد البيانات", "تمرين عملي على Data Pipeline"]],
-  10: [["Development and operations", "Version-control workflows", "Deployment basics"], ["التطوير والعمليات", "إدارة الإصدارات", "أساسيات النشر"]],
-  11: [["Server-side development pathway using .NET"], ["مسار تطوير الخلفية باستخدام .NET"]],
-  12: [["Server-side development pathway using Node.js"], ["مسار تطوير الخلفية باستخدام Node.js"]],
-  13: [["Server-side development pathway using PHP and Laravel"], ["مسار تطوير الخلفية باستخدام PHP وLaravel"]],
-  14: [["AI-enabled tools", "Automation applied to practical workflows"], ["أدوات ذكاء اصطناعي", "أتمتة مطبقة على سير عمل عملي"]],
-  15: [["Web interfaces", "Responsive layouts", "A practical website project"], ["واجهات الويب", "التصميم المتجاوب", "مشروع موقع عملي"]],
-  16: [["Cross-platform mobile concepts", "A guided app project"], ["مفاهيم تطبيقات الموبايل متعددة المنصات", "مشروع تطبيق موجّه"]],
-  17: [["Quality concepts", "Test-case design", "Manual testing", "Defect reporting"], ["مفاهيم الجودة", "تصميم حالات الاختبار", "الاختبار اليدوي", "تقارير العيوب"]],
-  18: [["User flows", "Wireframing", "Interface design", "Prototyping"], ["مسارات المستخدم", "الـ Wireframes", "تصميم الواجهات", "النماذج الأولية"]],
-  19: [["Foundational pathway", "Scope and target student level agreed per engagement"], ["مسار تأسيسي", "يُتفق على النطاق ومستوى الطلاب لكل تعاقد"]],
+  1: [["Python", "Data preparation", "Exploratory analysis", "Machine-learning fundamentals", "Mini-project"], ["بايثون", "تجهيز البيانات", "التحليل الاستكشافي", "أساسيات تعلم الآلة", "مشروع صغير"]],
+  2: [["Networking foundations", "Configuration practice", "Troubleshooting"], ["أساسيات الشبكات", "ممارسة الإعداد", "حل المشكلات"]],
+  3: [["Security monitoring", "Alert analysis", "Introductory incident-response scenarios"], ["مراقبة الأمن", "تحليل التنبيهات", "سيناريوهات مقدمة للاستجابة للحوادث"]],
+  4: [["Front-end", "Back-end", "Database integration", "A guided web application"], ["الواجهات", "الخلفية", "ربط قواعد البيانات", "تطبيق ويب موجّه"]],
+  5: [["Data cleaning", "Analysis", "Visualization", "Communicating insights", "Case study"], ["تنظيف البيانات", "التحليل", "التصوير", "عرض الرؤى", "دراسة حالة"]],
+  6: [["Advanced AI concepts", "Applied problem-solving, matched to student level"], ["مفاهيم الذكاء الاصطناعي المتقدمة", "حل مشكلات تطبيقي حسب مستوى الطلاب"]],
+  7: [["Ethical testing", "Vulnerability-assessment methodology", "Controlled labs"], ["الاختبار الأخلاقي", "منهجية تقييم الثغرات", "معامل مضبوطة"]],
+  8: [["Data workflows", "Database concepts", "A practical data-pipeline exercise"], ["مسارات البيانات", "مفاهيم قواعد البيانات", "تمرين عملي على Data Pipeline"]],
+  9: [["Development and operations", "Version-control workflows", "Deployment basics"], ["التطوير والعمليات", "إدارة الإصدارات", "أساسيات النشر"]],
+  10: [["Server-side development pathway using .NET"], ["مسار تطوير الخلفية باستخدام .NET"]],
+  11: [["Server-side development pathway using Node.js"], ["مسار تطوير الخلفية باستخدام Node.js"]],
+  12: [["Server-side development pathway using PHP and Laravel"], ["مسار تطوير الخلفية باستخدام PHP وLaravel"]],
+  13: [["AI-enabled tools", "Automation applied to practical workflows"], ["أدوات ذكاء اصطناعي", "أتمتة مطبقة على سير عمل عملي"]],
+  14: [["Web interfaces", "Responsive layouts", "A practical website project"], ["واجهات الويب", "التصميم المتجاوب", "مشروع موقع عملي"]],
+  15: [["Cross-platform mobile concepts", "A guided app project"], ["مفاهيم تطبيقات الموبايل متعددة المنصات", "مشروع تطبيق موجّه"]],
+  16: [["Quality concepts", "Test-case design", "Manual testing", "Defect reporting"], ["مفاهيم الجودة", "تصميم حالات الاختبار", "الاختبار اليدوي", "تقارير العيوب"]],
+  17: [["User flows", "Wireframing", "Interface design", "Prototyping"], ["مسارات المستخدم", "الـ Wireframes", "تصميم الواجهات", "النماذج الأولية"]],
+  18: [["Foundational pathway", "Scope and target student level agreed per engagement"], ["مسار تأسيسي", "يُتفق على النطاق ومستوى الطلاب لكل تعاقد"]],
 };
 
 export const MODS = P.map((p) => {
-  const a = A[p.n], full = p.n === 1;
+  const a = A[p.n], full = false;
   return { ...p, slug: slugOf(p), adv: p.pri === 2, full, areas: { en: a[0], ar: a[1] } };
 });
 export const bySlug = (s) => MODS.find((m) => m.slug === s);
 
 Object.assign(T.en, {
   n_tracks: "Programs", title_tracks: "Programs — INSTANT",
-  tk_eyebrow: "PROGRAMS", tk_title: "19 standalone modules. <em>Use any one, in any deal.</em>",
+  tk_eyebrow: "PROGRAMS", tk_title: "18 standalone modules. <em>Use any one, in any deal.</em>",
   tk_lead: "Every module stands on its own: its own outline, its own fit, its own request. Pick one, or combine a few into a package. Nothing depends on anything else.",
   tk_search: "Search programs", tk_all: "All", tk_lvl_std: "Level matched to the group", tk_lvl_adv: "Needs prior foundations", tk_level: "Level",
   tk_open: "Open module", tk_add: "Add to package", tk_added: "Added ✓",
@@ -53,7 +51,7 @@ Object.assign(T.en, {
 });
 Object.assign(T.ar, {
   n_tracks: "البرامج", title_tracks: "البرامج — INSTANT",
-  tk_eyebrow: "البرامج", tk_title: "19 موديول مستقل. <em>استخدم أي واحد في أي صفقة.</em>",
+  tk_eyebrow: "البرامج", tk_title: "18 موديول مستقل. <em>استخدم أي واحد في أي صفقة.</em>",
   tk_lead: "كل موديول قائم بذاته: محتواه ومناسبته وطلبه. اختار واحد، أو جمّع كذا موديول في باقة. مفيش حاجة معتمدة على حاجة تانية.",
   tk_search: "ابحث في البرامج", tk_all: "الكل", tk_lvl_std: "المستوى حسب المجموعة", tk_lvl_adv: "يحتاج أساس سابق", tk_level: "المستوى",
   tk_open: "افتح الموديول", tk_add: "أضف للباقة", tk_added: "تمت الإضافة ✓",

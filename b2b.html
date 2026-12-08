@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Partnerships & B2B — INSTANT</title>
+<meta name="description" content="Partner with INSTANT: instructor provision, events and hackathons, content and platform access, careers and internships, corporate training and sponsorship.">
+<meta name="theme-color" content="#123080">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:title" content="INSTANT partnerships & B2B">
+<meta property="og:description" content="Partnerships that grow tech talent: instructors, events, hackathons and careers.">
+<meta property="og:image" content="https://instant-website-wheat.vercel.app/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800&family=Montserrat:wght@500;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/styles.css">
+</head>
+<body data-page="b2b">
+<a class="skip" href="#main" data-i18n="skip">Skip to content</a>
+<header id="nav" class="nav"></header>
+
+<main id="main">
+  <section class="hero">
+    <p class="eyebrow reveal" data-i18n="b2b_eyebrow">PARTNERSHIPS & B2B</p>
+    <h1 class="reveal" data-i18n="b2b_title">Build with us. <em>Partnerships that grow tech talent.</em></h1>
+    <p class="lead reveal" data-i18n="b2b_lead"></p>
+    <div class="hero-cta reveal">
+      <a class="btn" href="#contact" data-i18n="cta_partner">Start a partnership</a>
+      <a class="btn outline" href="#ways" data-i18n="a_ways">Ways to partner</a>
+    </div>
+    <div class="stats reveal">
+      <div><b data-count="35" data-suffix="K+">35K+</b><span data-i18n="stat1"></span></div>
+      <div><b data-count="180" data-suffix="+">180+</b><span data-i18n="stat2"></span></div>
+      <div><b data-count="300" data-suffix="+">300+</b><span>INSTANT Plus</span></div>
+    </div>
+  </section>
+
+  <section id="ways" class="section" data-blk="ways"></section>
+  <section id="partners" class="section" data-blk="net"></section>
+  <section id="hackathon" class="section" data-blk="hack"></section>
+  <section id="process" class="section" data-blk="bsteps"></section>
+  <section id="trust" class="section" data-blk="trust"></section>
+
+  <section id="contact" class="section">
+    <h2 class="reveal" data-i18n="b2b_form_title"></h2>
+    <p class="sub" data-i18n="b2b_form_sub"></p>
+    <form id="b2bForm" class="form" novalidate>
+      <label><span data-i18n="f_name"></span><input name="name" required autocomplete="name"></label>
+      <label><span data-i18n="dl_org"></span><input name="company" required autocomplete="organization"></label>
+      <label><span data-i18n="f_email"></span><input name="email" type="email" required autocomplete="email"></label>
+      <label><span data-i18n="f_phone"></span><input name="phone" type="tel" autocomplete="tel"></label>
+      <label class="full"><span data-i18n="b2b_type"></span><select name="kind" id="bkind"></select></label>
+      <label class="full"><span data-i18n="b2b_msg"></span><textarea name="msg" rows="3"></textarea></label>
+      <label class="check full"><input type="checkbox" name="consent" required><span data-i18n="consent"></span></label>
+      <input type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px">
+      <button class="btn full" type="submit" data-i18n="f_submit"></button>
+      <p class="note full" role="status" aria-live="polite"></p>
+    </form>
+  </section>
+</main>
+
+<footer id="foot" class="foot"></footer>
+<script type="module" src="/app.js"></script>
+</body>
+</html>

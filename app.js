@@ -1,6 +1,7 @@
 /* Core: language, shared chrome (nav/footer), motion, forms. Page logic lives in pages.js, copy in content.js */
 import { T, CONFIG } from "./content.js";
 import { pages } from "./pages.js";
+import { fillBlocks } from "./blocks.js";
 
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
@@ -63,14 +64,14 @@ async function sendForm(form, payload, subject) {
 }
 
 /* ---------------- chrome ---------------- */
-const NAV = [["hub", "/", "n_home"], ["universities", "/universities", "n_uni"], ["companies", "/companies", "n_comp"], ["tracks", "/tracks", "n_tracks"],["students", "/students", "n_stu"], ["profile", "/profile", "n_prof"], ["press", "/press", "n_press"]];
 function buildChrome() {
   const cta = cfg.cta || { href: "/#paths", key: "cta_start" };
   const ext = /^https?:/.test(cta.href) ? ' target="_blank" rel="noopener"' : "";
   const extra = (cfg.navExtra || []).map(([id, k]) => `<button type="button" class="ghost" id="${id}">${t(k)}</button>`).join("");
+  const anchors = typeof cfg.anchors === "function" ? cfg.anchors(ctx) : cfg.anchors || [];
   $("#nav").innerHTML = `
-    <a class="logo" href="/" aria-label="INSTANT"><span class="logo-img"></span></a>
-    <nav id="menu" aria-label="Main">${NAV.map(([k, h, tk]) => `<a href="${h}"${k === pageKey ? ' aria-current="page"' : ""}>${t(tk)}</a>`).join("")}</nav>
+    <a class="logo" href="${cfg.home || "/"}" aria-label="INSTANT"><span class="logo-img"></span></a>
+    <nav id="menu" aria-label="Main">${anchors.map(([h, tk]) => `<a href="${h}">${t(tk)}</a>`).join("")}</nav>
     <div class="nav-actions">${extra}<button type="button" id="lang" class="ghost" aria-label="Language">${lang === "ar" ? "English" : "العربية"}</button>
       <a class="btn small" href="${cta.href}"${ext}>${t(cta.key)}</a>
       <button type="button" id="burger" class="ghost burger" aria-expanded="false" aria-controls="menu" aria-label="${t("menu")}">☰</button></div>`;
@@ -78,8 +79,8 @@ function buildChrome() {
   if (foot) foot.innerHTML = `
     <div class="foot-grid">
       <div><span class="logo-img"></span><p>${t("foot_tag")}</p></div>
-      <div><h4>${t("foot_links")}</h4>${NAV.map(([, h, tk]) => `<a href="${h}">${t(tk)}</a>`).join("")}</div>
-      <div><h4>${t("foot_contact")}</h4><a href="mailto:${CONFIG.email}">${CONFIG.email}</a><a href="${CONFIG.website}" rel="noopener">instanteg.com</a></div>
+      <div><h4>${t("foot_contact")}</h4><a href="mailto:${CONFIG.email}">${CONFIG.email}</a><a href="tel:${CONFIG.phone}">${CONFIG.phone}</a><a href="${CONFIG.website}" rel="noopener">instanteg.com</a></div>
+      <div><h4>${t("foot_branches")}</h4><a>${t("foot_b1")}</a><a>${t("foot_b2")}</a><a>${t("foot_b3")}</a></div>
     </div><p class="copy">© ${new Date().getFullYear()} INSTANT Software Solutions</p>`;
 }
 function applyI18n() {
@@ -118,26 +119,19 @@ if (!reduce) {
     if (c && !c.contains(e.relatedTarget)) c.style.transform = "";
   });
 }
-(function background() {
-  const cv = $("#bg"); if (!cv || reduce) return;
-  const cx = cv.getContext("2d"); let w, h, pts = [], m = { x: -999, y: -999 }, run = true;
-  const size = () => { w = cv.width = innerWidth; h = cv.height = innerHeight; pts = Array.from({ length: Math.min(60, Math.floor(w / 26)) }, () => ({ x: Math.random() * w, y: Math.random() * h, vx: (Math.random() - 0.5) * 0.3, vy: (Math.random() - 0.5) * 0.3 })); };
-  addEventListener("resize", size); addEventListener("pointermove", (e) => { m.x = e.clientX; m.y = e.clientY; });
-  document.addEventListener("visibilitychange", () => { run = !document.hidden; if (run) loop(); });
-  size();
-  function loop() {
-    if (!run) return; cx.clearRect(0, 0, w, h);
-    pts.forEach((p, i) => {
-      p.x += p.vx; p.y += p.vy; if (p.x < 0 || p.x > w) p.vx *= -1; if (p.y < 0 || p.y > h) p.vy *= -1;
-      const dm = Math.hypot(p.x - m.x, p.y - m.y);
-      if (dm < 140) { p.x += (p.x - m.x) / dm * 1.2; p.y += (p.y - m.y) / dm * 1.2; }
-      cx.fillStyle = dm < 140 ? "#6ea2ff" : "#3a508f"; cx.beginPath(); cx.arc(p.x, p.y, 1.7, 0, 7); cx.fill();
-      for (let j = i + 1; j < pts.length; j++) { const q = pts[j], d = Math.hypot(p.x - q.x, p.y - q.y); if (d < 110) { cx.strokeStyle = `rgba(110,162,255,${0.25 * (1 - d / 110)})`; cx.beginPath(); cx.moveTo(p.x, p.y); cx.lineTo(q.x, q.y); cx.stroke(); } }
+
+function addShapes() {
+  $$(".hero").forEach((h) => {
+    if ($(".shapes", h)) return;
+    const s = document.createElement("div"); s.className = "shapes"; s.setAttribute("aria-hidden", "true");
+    s.innerHTML = '<i class="br"></i><i class="br r"></i><i class="ln"></i><i class="d1"></i><i class="d3"></i><i class="d2"></i><i class="d4"></i>';
+    h.prepend(s);
+    if (!reduce) h.addEventListener("pointermove", (e) => {
+      if (e.pointerType === "touch") return; const r = h.getBoundingClientRect();
+      s.style.setProperty("--mx", ((e.clientX - r.left) / r.width - 0.5).toFixed(3)); s.style.setProperty("--my", ((e.clientY - r.top) / r.height - 0.5).toFixed(3));
     });
-    requestAnimationFrame(loop);
-  }
-  loop();
-})();
+  });
+}
 
 /* ---------------- lifecycle ---------------- */
 const ctx = {
@@ -148,8 +142,9 @@ const ctx = {
 function render() {
   document.documentElement.lang = lang;
   document.documentElement.dir = lang === "ar" ? "rtl" : "ltr";
-  buildChrome(); applyI18n();
+  buildChrome(); applyI18n(); addShapes();
   cfg.render && cfg.render(ctx);
+  fillBlocks(ctx);
   observeReveal();
 }
 document.addEventListener("click", (e) => {

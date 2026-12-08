@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Deal link builder — INSTANT</title>
+<meta name="theme-color" content="#123080">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800&family=Montserrat:wght@500;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/styles.css">
+</head>
+<body data-page="build">
+<a class="skip" href="#main" data-i18n="skip">Skip to content</a>
+<header id="nav" class="nav"></header>
+
+<main id="main">
+  <section class="hero" style="min-height:auto">
+    <p class="eyebrow reveal">INSTANT · PRIVATE</p>
+    <h1 class="reveal" data-i18n="bd_title">Deal link builder</h1>
+    <p class="lead reveal" data-i18n="bd_sub"></p>
+  </section>
+
+  <section class="section">
+    <div class="form">
+      <label><span data-i18n="bd_client"></span><input id="bdClient" autocomplete="off" maxlength="80"></label>
+      <label><span data-i18n="bd_lang"></span><select id="bdLang"><option value="en">English</option><option value="ar">العربية</option></select></label>
+      <label class="full"><span data-i18n="bd_msg"></span><input id="bdMsg" autocomplete="off" maxlength="240"></label>
+      <fieldset class="full"><legend data-i18n="bd_blocks"></legend><div class="opts" id="bdGroups"></div></fieldset>
+      <fieldset class="full"><legend data-i18n="bd_progs"></legend><div class="opts" id="bdProgs"></div></fieldset>
+    </div>
+  </section>
+
+  <section class="section" id="bdOutSec">
+    <h2 class="reveal" data-i18n="bd_link"></h2>
+    <p class="out" id="bdOut"></p>
+    <div class="hero-cta" id="bdActions" style="margin-top:16px" hidden>
+      <button class="btn" type="button" id="bdCopy" data-i18n="bd_copy"></button>
+      <a class="btn outline" id="bdOpen" href="#" target="_blank" rel="noopener" data-i18n="bd_open"></a>
+    </div>
+    <p class="fine" data-i18n="bd_private"></p>
+  </section>
+</main>
+
+<footer id="foot" class="foot"></footer>
+<script type="module" src="/app.js"></script>
+</body>
+</html>

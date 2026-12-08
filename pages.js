@@ -1,6 +1,8 @@
 /* Page-specific rendering. Each page gets the shared ctx from app.js and a shell in its HTML file. */
 import { P, DEPT_TAG, T } from "./content.js";
 import { MODS, bySlug } from "./modules.js";
+import "./extra.js";
+import { GROUPS, GROUP_KEYS, PROGRAMS, progsBlock, esc } from "./blocks.js";
 
 const chip = (attr, key, label, on) => `<button type="button" class="chip${on ? " on" : ""}" data-${attr}="${key}" aria-pressed="${!!on}">${label}</button>`;
 const cards = (list, fn) => list.map(fn).join("");
@@ -22,6 +24,7 @@ const setSelect = (c, id, key) => {
 /* ======================= HUB ======================= */
 const hub = {
   title: "title_hub",
+  anchors: [["#paths", "a_paths"], ["#why", "a_why"], ["#contact", "a_contact"]],
   cta: { href: "#paths", key: "cta_start" },
   render(c) {
     fill("#pathCards", cards(c.t("paths"), (p) => `<a class="card path tilt" href="${p[4]}"><div class="ico">${p[0]}</div><h3>${p[1]}</h3><p>${p[2]}</p><span class="more">${p[3]} <i>→</i></span></a>`));
@@ -40,6 +43,7 @@ function recommend(dept) {
 }
 const universities = {
   title: "title_uni",
+  anchors: [["#programs", "a_programs"], ["#services", "a_services"], ["#model", "a_model"], ["#process", "a_process"], ["#trust", "a_trust"], ["#book", "a_book"]],
   cta: { href: "#book", key: "cta_book" },
   init(c) {
     document.addEventListener("click", (e) => {
@@ -58,7 +62,7 @@ const universities = {
     const t = c.t;
     fill("#tabs", [1, 2, 3].map((k) => chip("tab", k, t("tabs")[k], k === uniState.tab)).join(""));
     fill("#programCards", P.filter((p) => p.pri === uniState.tab).map((p) => progCard(c, p)).join(""));
-    fill("#embCards", cards(t("em"), simple));
+    
     fill("#goalChips", Object.entries(t("goals")).map(([k, v]) => chip("goal", k, v, k === uniState.goal)).join(""));
     fill("#paceChips", Object.entries(t("paces")).map(([k, v]) => chip("pace", k, v, k === uniState.pace)).join(""));
     fill("#cycleCards", cards(t("cy"), (s) => `<div class="card tilt"><div class="big">${s[0]}</div><h3>${s[1]}</h3><p>${s[2]}</p></div>`));
@@ -84,6 +88,7 @@ const universities = {
 const coState = { team: null, size: null, topics: new Set() };
 const companies = {
   title: "title_comp",
+  anchors: [["#benefits-sec", "a_benefits"], ["#team", "a_team"], ["#proof", "a_partners"], ["#trust", "a_trust"], ["#brief", "a_brief"]],
   cta: { href: "#brief", key: "cta_brief" },
   init(c) {
     document.addEventListener("click", (e) => {
@@ -135,12 +140,108 @@ const companies = {
 const students = {
   title: "title_stu",
   cta: { href: "https://instant-event-registration.vercel.app/", key: "cta_reg" },
+  anchors: [["#diplomas", "a_diplomas"], ["#plus", "a_plus"], ["#partners", "a_partners"], ["#branches", "a_branches"]],
+  init(c) {
+    c.$("#actMail").addEventListener("click", () => { location.href = `mailto:${c.CONFIG.email}?subject=Student%20activity%20collaboration`; });
+  },
   render(c) {
-    const t = c.t;
     c.$$(".reg-link").forEach((a) => { a.href = c.CONFIG.regUrl; a.target = "_blank"; a.rel = "noopener"; });
-    fill("#who", cards(t("st_who"), simple));
-    fill("#stSteps", cards(t("st_steps"), simple));
-    fill("#courses", P.map((p) => `<span class="tag big-tag">${p[c.lang][0]}</span>`).join(""));
+    c.$("#actMail").textContent = c.t("stu_lead_activity");
+  },
+};
+
+/* ======================= B2B / PARTNERSHIPS ======================= */
+const b2b = {
+  title: "title_b2b",
+  cta: { href: "#contact", key: "cta_partner" },
+  anchors: [["#ways", "a_ways"], ["#partners", "a_partners"], ["#hackathon", "a_hack"], ["#contact", "a_contact"]],
+  init(c) {
+    document.addEventListener("submit", (e) => {
+      const f = e.target; if (f.id !== "b2bForm") return; e.preventDefault();
+      c.sendForm(f, { name: f.name.value, organization: f.company.value, email: f.email.value, phone: f.phone.value, partnership: T.en.b2b_types[+f.kind.value], message: f.msg.value }, "Partnership enquiry — " + f.company.value);
+    });
+  },
+  render(c) {
+    const s = c.$("#bkind"), v = s.value; s.innerHTML = c.t("b2b_types").map((x, i) => `<option value="${i}">${x}</option>`).join(""); s.value = v || "0";
+  },
+};
+
+/* ======================= PRIVATE DEAL LINK (/d) ======================= */
+const dq = new URLSearchParams(location.search);
+const dealClient = (dq.get("c") || "").slice(0, 80);
+const dealMsg = (dq.get("m") || "").slice(0, 240);
+const dealGroups = (dq.get("s") || "").split(",").filter((k) => GROUPS[k]);
+const dealProgs = (dq.get("p") || "").split(",").map(Number).filter((n) => n > 0);
+const deal = {
+  title: "title_deal",
+  cta: { href: "#contact", key: "cta_contact" },
+  anchors: () => [...(dealProgs.length ? [["#b-progs", "bl_prog"]] : []), ...dealGroups.map((k) => ["#b-" + GROUPS[k][0], "bl_" + k]), ["#contact", "a_contact"]],
+  init(c) {
+    document.addEventListener("submit", (e) => {
+      const f = e.target; if (f.id !== "dealForm") return; e.preventDefault();
+      c.sendForm(f, { name: f.name.value, organization: f.company.value, email: f.email.value, phone: f.phone.value, message: f.msg.value, deal_client: dealClient, deal_sections: dealGroups.join(","), deal_programs: dealProgs.join(",") }, "Deal link enquiry — " + (dealClient || f.company.value));
+    });
+  },
+  render(c) {
+    const t = c.t, secs = [];
+    secs.push(`<section class="hero" id="top">${dealClient ? `<span class="deal-for reveal">${t("dl_for")} ${esc(dealClient)}</span>` : ""}<h1 class="reveal">${t("dl_title")}</h1><p class="lead reveal">${dealMsg ? esc(dealMsg) : t("dl_lead")}</p><div class="hero-cta reveal"><a class="btn" href="#contact">${t("cta_contact")}</a></div></section>`);
+    if (dealProgs.length) secs.push(`<section class="section" id="b-progs">${progsBlock(c, dealProgs)}</section>`);
+    dealGroups.forEach((k) => GROUPS[k].forEach((b) => secs.push(`<section class="section" id="b-${b}" data-blk="${b}"></section>`)));
+    secs.push(`<section class="section" id="contact"><h2 class="reveal">${t("dl_contact_title")}</h2><p class="sub">${t("dl_contact_sub")}</p>
+      <form id="dealForm" class="form" novalidate>
+        <label><span>${t("f_name")}</span><input name="name" required autocomplete="name"></label>
+        <label><span>${t("dl_org")}</span><input name="company" required autocomplete="organization" value="${esc(dealClient)}"></label>
+        <label><span>${t("f_email")}</span><input name="email" type="email" required autocomplete="email"></label>
+        <label><span>${t("f_phone")}</span><input name="phone" type="tel" autocomplete="tel"></label>
+        <label class="full"><span>${t("dl_msg")}</span><textarea name="msg" rows="3"></textarea></label>
+        <label class="check full"><input type="checkbox" name="consent" required><span>${t("consent")}</span></label>
+        <input type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px">
+        <button class="btn full" type="submit">${t("f_submit")}</button>
+        <p class="note full" role="status" aria-live="polite"></p></form></section>`);
+    c.$("#main").innerHTML = secs.join("");
+  },
+};
+
+/* ======================= BUILDER (/build, private) ======================= */
+const bd = { client: "", msg: "", lang: "en", groups: new Set(["co", "trust"]), progs: new Set() };
+const build = {
+  title: "title_build",
+  cta: { href: "#bdOut", key: "bd_link" },
+  init(c) {
+    const out = () => {
+      const q = new URLSearchParams();
+      if (bd.client) q.set("c", bd.client);
+      if (bd.msg) q.set("m", bd.msg);
+      const s = GROUP_KEYS.filter((k) => bd.groups.has(k)); if (s.length) q.set("s", s.join(","));
+      const p = [...bd.progs].sort((a, b) => a - b); if (p.length) q.set("p", p.join(","));
+      if (bd.lang === "ar") q.set("lang", "ar");
+      const box = c.$("#bdOut"), act = c.$("#bdActions");
+      if (!s.length && !p.length) { box.textContent = c.t("bd_empty"); act.hidden = true; return; }
+      const url = location.origin + "/d?" + q.toString();
+      box.textContent = url; act.hidden = false; c.$("#bdOpen").href = url; c.$("#bdCopy").dataset.url = url;
+    };
+    c.updateOut = out;
+    document.addEventListener("input", (e) => {
+      const el = e.target;
+      if (el.id === "bdClient") bd.client = el.value.trim();
+      else if (el.id === "bdMsg") bd.msg = el.value.trim();
+      else if (el.id === "bdLang") bd.lang = el.value;
+      else if (el.dataset.grp) el.checked ? bd.groups.add(el.dataset.grp) : bd.groups.delete(el.dataset.grp);
+      else if (el.dataset.prog) el.checked ? bd.progs.add(+el.dataset.prog) : bd.progs.delete(+el.dataset.prog);
+      else return;
+      out();
+    });
+    document.addEventListener("click", async (e) => {
+      const b = e.target.closest("#bdCopy"); if (!b) return;
+      try { await navigator.clipboard.writeText(b.dataset.url); const o = b.textContent; b.textContent = c.t("bd_copied"); setTimeout(() => { b.textContent = o; }, 1600); } catch (err) { prompt("", b.dataset.url); }
+    });
+  },
+  render(c) {
+    const t = c.t, i = c.lang === "ar" ? 1 : 0;
+    c.$("#bdClient").value = bd.client; c.$("#bdMsg").value = bd.msg; c.$("#bdLang").value = bd.lang;
+    fill("#bdGroups", GROUP_KEYS.map((k) => `<label class="opt"><input type="checkbox" data-grp="${k}"${bd.groups.has(k) ? " checked" : ""}><span>${t("bl_" + k)}</span></label>`).join(""));
+    fill("#bdProgs", PROGRAMS.map((p) => `<label class="opt"><input type="checkbox" data-prog="${p.n}"${bd.progs.has(p.n) ? " checked" : ""}><span>${i ? p.ar : p.en}</span></label>`).join(""));
+    c.updateOut();
   },
 };
 
@@ -215,7 +316,7 @@ const press = {
     fill("#facts", t("pz_facts").map((f) => `<div class="fact"><span>${f[0]}</span><b>${f[1]}</b></div>`).join(""));
     fill("#angles", t("pz_angles").map((a) => `<li>${a}</li>`).join(""));
     fill("#assets", `<div class="asset"><span class="logo-img lg"></span><a class="btn small" href="/logo.jpg" download="instant-logo.jpg">${t("pz_dl")}</a></div>
-      <div class="asset"><span class="swatch"></span><div><b>${t("pz_color")}</b><p>#103180</p></div><button type="button" class="btn small outline" data-copy="#103180">${t("pz_copy")}</button></div>`);
+      <div class="asset"><span class="swatch"></span><div><b>${t("pz_color")}</b><p>#1751B9</p></div><button type="button" class="btn small outline" data-copy="#1751B9">${t("pz_copy")}</button></div>`);
     fill("#mediaMail", `<a class="btn" href="mailto:${c.CONFIG.pressEmail}?subject=Media%20enquiry">${c.CONFIG.pressEmail}</a>`);
   },
 };
@@ -293,4 +394,4 @@ const tracks = {
   },
 };
 
-export const pages = { hub, universities, companies, students, profile, press, tracks };
+export const pages = { hub, universities, companies, students, b2b, deal, build, profile, press, tracks };
