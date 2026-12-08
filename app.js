@@ -16,6 +16,7 @@ const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
 function pickLang() {
   const q = new URLSearchParams(location.search).get("lang");
   if (q === "ar" || q === "en") return q;
+  const bl = document.body.dataset.lang; if (bl === "ar" || bl === "en") return bl; /* deal pages carry their own language */
   const s = store.get("lang");
   if (s === "ar" || s === "en") return s;
   return (navigator.language || "").toLowerCase().startsWith("ar") ? "ar" : "en";

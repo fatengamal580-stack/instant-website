@@ -14,30 +14,34 @@ Bilingual (EN/AR, RTL) multi-page static site for INSTANT, a technology training
 | `/tracks` | Any deal | 18 standalone modules, shareable one-pagers and packages |
 | `/profile` | Anyone you send it to | Interactive company profile (slide deck, share, PDF) |
 | `/press` | Media | Boilerplate, facts, assets |
-| `/build` | **You only** (noindex) | Deal-link builder |
-| `/d?...` | **One client** (noindex) | Private deal page showing only the sections you picked |
+| `/d/<slug>` | **One client** (noindex) | Private deal page, one file per deal (see below) |
 
 Each audience page shows only its own navigation: no links to the other audiences.
 
-## Deal links (use the site in any deal)
+## Deal links (one private page per deal)
 
-1. Open `/build` (not linked anywhere, `noindex`).
-2. Enter the client name, optional personal line, language, tick the sections and any programs.
-3. Copy the generated link, e.g. `/d?c=Acme&s=co,trust&p=2,3&lang=ar`, and send it.
+Every deal gets its **own static file** `d/<slug>.html` with an unguessable slug, e.g. `/d/acme-k7x2m9qp4w1z`. The page's content is baked into that file: changing the URL or adding parameters does nothing, there is no `/d` index, nothing links to a deal, and one client's link reveals nothing about another's. Deal pages are `noindex`.
 
-Parameters: `c` client, `m` personal line, `s` sections (`uni,co,b2b,stu,trust`), `p` program numbers (1–18), `lang=ar`.
-No prices live on the site; send numbers separately. Everything in the URL is visible to the recipient.
+Create one (PowerShell, from the repo root):
+
+```powershell
+.\tools\new-deal.ps1 -Client "Acme Corp" -Sections "co,trust" -Programs "2,3" -Lang ar -Message "Hello team"
+```
+
+Sections: `uni, co, b2b, stu, trust`. Programs: 1-18 (see `/tracks`). Then commit and push; Vercel publishes it. `tools/` is excluded from deployment (`.vercelignore`).
+
+**The repository must be private**, otherwise anyone can browse `d/` on GitHub and see every deal. No prices on the site; send numbers separately. To retire a deal, delete its file and push.
 
 ## Structure
 
 - `content.js` — core copy (EN/AR), the 18 programs (from the Company Profile), config (email, phone, registration URL)
-- `extra.js` — copy for partnerships, students, deal links, builder
+- `extra.js` — copy for partnerships, students, deal pages
 - `blocks.js` — reusable sections (`data-blk`) used by pages and deal links
 - `app.js` — shared core: nav/footer, i18n, forms, motion
 - `pages.js` — per-page logic
 - `modules.js` — per-program outlines
 - `styles.css` — design system (sections alternate blue / light / dark automatically)
-- `vercel.json` — clean URLs, security headers, noindex for `/d` and `/build`
+- `vercel.json` — clean URLs, security headers, noindex for `/d/*`; `tools/new-deal.ps1` creates deal pages
 
 ## Editing
 

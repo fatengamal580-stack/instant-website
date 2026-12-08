@@ -58,9 +58,6 @@ Object.assign(T.en, {
   dl_org: "Organization", dl_msg: "Anything we should know?",
   bl_uni: "Universities offer", bl_co: "Company training", bl_b2b: "Partnerships & B2B", bl_stu: "Students", bl_prog: "Selected programs", bl_trust: "Accreditations & trust",
   /* builder */
-  bd_title: "Deal link builder", bd_sub: "Pick what this client should see. Copy the link and send it. Nothing else on the site is shown to them.",
-  bd_client: "Client name", bd_msg: "Short personal line (optional)", bd_lang: "Language", bd_blocks: "Sections to show", bd_progs: "Programs to feature (optional)",
-  bd_link: "Your deal link", bd_copy: "Copy link", bd_open: "Open preview", bd_copied: "Copied ✓", bd_empty: "Choose at least one section or program.", bd_private: "This page is private and not indexed. Don't put prices here; send numbers separately.",
 });
 
 Object.assign(T.ar, {
@@ -113,7 +110,4 @@ Object.assign(T.ar, {
   dl_contact_title: "خلّينا نتكلم", dl_contact_sub: "قولنا إزاي نوصلك وهنرجع لك بخطوة واضحة.",
   dl_org: "المؤسسة", dl_msg: "أي حاجة نعرفها؟",
   bl_uni: "عرض الجامعات", bl_co: "تدريب الشركات", bl_b2b: "الشراكات وB2B", bl_stu: "الطلاب", bl_prog: "برامج مختارة", bl_trust: "الاعتمادات والثقة",
-  bd_title: "منشئ لينكات الديلز", bd_sub: "اختار اللي العميل ده يشوفه. انسخ اللينك وابعته. مفيش حاجة تانية في الموقع بتظهرله.",
-  bd_client: "اسم العميل", bd_msg: "سطر شخصي قصير (اختياري)", bd_lang: "اللغة", bd_blocks: "الأقسام اللي هتظهر", bd_progs: "برامج مميزة (اختياري)",
-  bd_link: "لينك الديل", bd_copy: "انسخ اللينك", bd_open: "افتح المعاينة", bd_copied: "تم النسخ ✓", bd_empty: "اختار قسم أو برنامج واحد على الأقل.", bd_private: "الصفحة دي خاصة ومش بتظهر في جوجل. متحطش أسعار هنا؛ ابعت الأرقام منفصلة.",
 });

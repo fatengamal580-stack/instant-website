@@ -2,7 +2,7 @@
 import { P, DEPT_TAG, T } from "./content.js";
 import { MODS, bySlug } from "./modules.js";
 import "./extra.js";
-import { GROUPS, GROUP_KEYS, PROGRAMS, progsBlock, esc } from "./blocks.js";
+import { GROUPS, progsBlock, esc } from "./blocks.js";
 
 const chip = (attr, key, label, on) => `<button type="button" class="chip${on ? " on" : ""}" data-${attr}="${key}" aria-pressed="${!!on}">${label}</button>`;
 const cards = (list, fn) => list.map(fn).join("");
@@ -166,14 +166,18 @@ const b2b = {
   },
 };
 
-/* ======================= PRIVATE DEAL LINK (/d) ======================= */
-const dq = new URLSearchParams(location.search);
-const dealClient = (dq.get("c") || "").slice(0, 80);
-const dealMsg = (dq.get("m") || "").slice(0, 240);
-const dealGroups = (dq.get("s") || "").split(",").filter((k) => GROUPS[k]);
-const dealProgs = (dq.get("p") || "").split(",").map(Number).filter((n) => n > 0);
+/* ======================= PRIVATE DEAL PAGE (/d/<slug>) =======================
+   Each deal is its own static file (d/<slug>.html) created by tools/new-deal.ps1.
+   Its config is baked into that file, not read from the URL, so it can't be changed or swapped for another deal. */
+let dealCfg = {};
+try { dealCfg = JSON.parse(decodeURIComponent(document.body.dataset.deal || "")) || {}; } catch (e) { dealCfg = {}; }
+const dealClient = String(dealCfg.c || "").slice(0, 80);
+const dealMsg = String(dealCfg.m || "").slice(0, 240);
+const dealGroups = String(dealCfg.s || "").split(",").filter((k) => GROUPS[k]);
+const dealProgs = String(dealCfg.p || "").split(",").map(Number).filter((n) => n > 0);
 const deal = {
   title: "title_deal",
+  home: "#top",
   cta: { href: "#contact", key: "cta_contact" },
   anchors: () => [...(dealProgs.length ? [["#b-progs", "bl_prog"]] : []), ...dealGroups.map((k) => ["#b-" + GROUPS[k][0], "bl_" + k]), ["#contact", "a_contact"]],
   init(c) {
@@ -199,49 +203,6 @@ const deal = {
         <button class="btn full" type="submit">${t("f_submit")}</button>
         <p class="note full" role="status" aria-live="polite"></p></form></section>`);
     c.$("#main").innerHTML = secs.join("");
-  },
-};
-
-/* ======================= BUILDER (/build, private) ======================= */
-const bd = { client: "", msg: "", lang: "en", groups: new Set(["co", "trust"]), progs: new Set() };
-const build = {
-  title: "title_build",
-  cta: { href: "#bdOut", key: "bd_link" },
-  init(c) {
-    const out = () => {
-      const q = new URLSearchParams();
-      if (bd.client) q.set("c", bd.client);
-      if (bd.msg) q.set("m", bd.msg);
-      const s = GROUP_KEYS.filter((k) => bd.groups.has(k)); if (s.length) q.set("s", s.join(","));
-      const p = [...bd.progs].sort((a, b) => a - b); if (p.length) q.set("p", p.join(","));
-      if (bd.lang === "ar") q.set("lang", "ar");
-      const box = c.$("#bdOut"), act = c.$("#bdActions");
-      if (!s.length && !p.length) { box.textContent = c.t("bd_empty"); act.hidden = true; return; }
-      const url = location.origin + "/d?" + q.toString();
-      box.textContent = url; act.hidden = false; c.$("#bdOpen").href = url; c.$("#bdCopy").dataset.url = url;
-    };
-    c.updateOut = out;
-    document.addEventListener("input", (e) => {
-      const el = e.target;
-      if (el.id === "bdClient") bd.client = el.value.trim();
-      else if (el.id === "bdMsg") bd.msg = el.value.trim();
-      else if (el.id === "bdLang") bd.lang = el.value;
-      else if (el.dataset.grp) el.checked ? bd.groups.add(el.dataset.grp) : bd.groups.delete(el.dataset.grp);
-      else if (el.dataset.prog) el.checked ? bd.progs.add(+el.dataset.prog) : bd.progs.delete(+el.dataset.prog);
-      else return;
-      out();
-    });
-    document.addEventListener("click", async (e) => {
-      const b = e.target.closest("#bdCopy"); if (!b) return;
-      try { await navigator.clipboard.writeText(b.dataset.url); const o = b.textContent; b.textContent = c.t("bd_copied"); setTimeout(() => { b.textContent = o; }, 1600); } catch (err) { prompt("", b.dataset.url); }
-    });
-  },
-  render(c) {
-    const t = c.t, i = c.lang === "ar" ? 1 : 0;
-    c.$("#bdClient").value = bd.client; c.$("#bdMsg").value = bd.msg; c.$("#bdLang").value = bd.lang;
-    fill("#bdGroups", GROUP_KEYS.map((k) => `<label class="opt"><input type="checkbox" data-grp="${k}"${bd.groups.has(k) ? " checked" : ""}><span>${t("bl_" + k)}</span></label>`).join(""));
-    fill("#bdProgs", PROGRAMS.map((p) => `<label class="opt"><input type="checkbox" data-prog="${p.n}"${bd.progs.has(p.n) ? " checked" : ""}><span>${i ? p.ar : p.en}</span></label>`).join(""));
-    c.updateOut();
   },
 };
 
@@ -394,4 +355,4 @@ const tracks = {
   },
 };
 
-export const pages = { hub, universities, companies, students, b2b, deal, build, profile, press, tracks };
+export const pages = { hub, universities, companies, students, b2b, deal, profile, press, tracks };
